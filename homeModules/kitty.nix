@@ -12,7 +12,7 @@
 
     extraConfig = ''
     include themes/noctalia.conf
-    ''
+    '';
   };
 
 }

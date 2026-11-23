@@ -27,7 +27,7 @@ hl.monitor({
     output   = "",
     mode     = "preferred",
     position = "auto",
-    scale    = "1.2",
+    scale    = "1",
 })
 
 
@@ -37,8 +37,9 @@ hl.monitor({
 
 -- Set programs that you use
 local terminal    = "kitty"
-local fileManager = "dolphin"
+local fileManager = "thunar"
 local menu        = "noctalia msg panel-toggle launcher"
+local ss          = "noctalia msg screenshot-region"
 
 
 -------------------
@@ -120,15 +121,15 @@ hl.config({
 
         shadow = {
             enabled      = true,
-            range        = 4,
-            render_power = 3,
-            color        = 0xee1a1a1a,
+            range        = 2,
+            render_power = 2,
+            color        = 0xee001419,
         },
 
         blur = {
             enabled   = true,
             size      = 3,
-            passes    = 1,
+            passes    = 5,
             vibrancy  = 0.1696,
         },
     },
@@ -266,7 +267,8 @@ local closeWindowBind = hl.bind(mainMod .. " + W", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("firefox"))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("zen-beta"))
+hl.bind("Print", hl.dsp.exec_cmd(ss))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("vesktop"))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
@@ -363,3 +365,4 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+

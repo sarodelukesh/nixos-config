@@ -3,6 +3,9 @@
 { 
     imports = [
       ./homeModules/kitty.nix
+      ./homeModules/neovim/neovim.nix
+      ./homeModules/gtk.nix
+      ./homeModules/cursor.nix
     ];
     home.username = "lukesh";
     home.homeDirectory = "/home/lukesh";
@@ -12,6 +15,7 @@
       shellAliases = {
         conf = "sudo vim /etc/nixos/configuration.nix";
 	hypr = "nvim ~/nixos/config/hypr/hyprland.lua";
+	pkgs = "nvim ~/nixos/configModules/pkgs.nix";
       };
     };
 
@@ -30,7 +34,7 @@
     };
 
     home.packages = with pkgs; [
-        neovim
+        ripgrep
     ];
 
 }

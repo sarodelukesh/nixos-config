@@ -1,4 +1,4 @@
-{config, lib, pkgs, ...}:
+{config, lib, pkgs, inputs, ...}:
 
  let 
    #
@@ -6,7 +6,22 @@
        rofi
        zathura
        fastfetch
+       btop
        unzip
+     ];
+   # 
+     some-utils = with pkgs; [
+       upower
+       powertop
+       brightnessctl
+     ];
+   #
+     extra-utils = with pkgs; [
+       nwg-look
+     ];
+   #
+     browsers = with pkgs; [
+       google-chrome
      ];
    #
      ricing = with pkgs; [
@@ -27,14 +42,20 @@
 in
 
 {
+  
+  programs.thunar.enable = true;
 
   environment.systemPackages = lib.flatten (with pkgs; [
     vim 
     wget
     basic-utils
+    some-utils
+    extra-utils
     ricing
     messaging
     player
+    browsers
+    inputs.zen-browser.packages.x86_64-linux.default
   ]
  );
 
